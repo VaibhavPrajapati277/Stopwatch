@@ -1,99 +1,120 @@
-body {
+* {
   margin: 0;
-  min-height: 100vh;   /* full screen height */
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
   display: flex;
-  align-items: center; /* vertical center */
-  justify-content: center; /* horizontal center */
-  background-color: #f5f5f5; /* optional */
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #dbeafe, #f5f5f5);
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .stopwatch {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  background-color: white;
+  border-radius: 20px;
+  padding: 35px 25px;
   text-align: center;
-  border: 2px solid black;
-  padding: 30px;
-  border-radius: 20%;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border: 2px solid #e5e7eb;
+}
+
+.stopwatch h2 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #111827;
 }
 
 .timeformate {
+  font-size: 3rem;
   font-weight: bold;
-  font-size: xx-large;
-
+  color: #1f2937;
+  margin-bottom: 30px;
+  letter-spacing: 2px;
 }
 
 .buttons {
-  font-size: 1.5rem;
-  font-weight: bold;
-  padding: 10px 20px;
-  margin: 5px;
-  /* border-radius: 20%; */
-  cursor: pointer;
   display: flex;
-  gap: 20PX;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.startbtn,
+.stopbtn,
+.resetbtn {
+  flex: 1;
+  min-width: 100px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .startbtn {
-  background-color: green;
-  border-radius: 20px;
-  min-width: 100px;
-  color: white;
-  font-weight: bold;
-  font-size: larger;
-  border: none;
-  border: 1px solid black;
-  cursor: pointer;
+  background-color: #16a34a;
+}
+
+.startbtn:hover {
+  background-color: #15803d;
 }
 
 .stopbtn {
-  background-color: red;
-  border-radius: 20px;
-  min-width: 100px;
-  color: white;
-  font-weight: bold;
-  font-size: larger;
-  border: none;
-  border: 1px solid black;
-  cursor: pointer;
+  background-color: #dc2626;
+}
+
+.stopbtn:hover {
+  background-color: #b91c1c;
 }
 
 .resetbtn {
-  background-color: blue;
-  border-radius: 20px;
-  min-width: 100px;
-  color: white;
-  font-weight: bold;
-  font-size: larger;
-  border: none;
-  border: 1px solid black;
-  cursor: pointer;
+  background-color: #2563eb;
 }
 
-@media (max-width:660px) {
-  .timeformate {
-    font-size: 1.2rem;
-  }
+.resetbtn:hover {
+  background-color: #1d4ed8;
+}
+
+.startbtn:active,
+.stopbtn:active,
+.resetbtn:active {
+  transform: scale(0.95);
+}
+
+/* Responsive */
+
+@media (max-width: 660px) {
 
   .stopwatch {
-    padding: 15px;
-    width: 90%;
-    border-radius: 15px;
-  } 
+    padding: 25px 18px;
+  }
+
+  .timeformate {
+    font-size: 2rem;
+  }
 
   .buttons {
     flex-direction: column;
-    gap: 10px;
     width: 100%;
-
   }
 
   .startbtn,
   .stopbtn,
   .resetbtn {
-    
-    font-size: 1rem;
-    padding: 10px;
+    width: 100%;
+    min-width: unset;
   }
 }
