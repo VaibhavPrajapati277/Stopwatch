@@ -1,7 +1,10 @@
 body {
+  margin: 0;
+  min-height: 100vh;   /* full screen height */
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: center; /* vertical center */
+  justify-content: center; /* horizontal center */
+  background-color: #f5f5f5; /* optional */
 }
 
 .stopwatch {
@@ -13,7 +16,6 @@ body {
   border: 2px solid black;
   padding: 30px;
   border-radius: 20%;
-
 }
 
 .timeformate {
@@ -71,7 +73,7 @@ body {
 
 @media (max-width:660px) {
   .timeformate {
-    font-size: 1.2 rem;
+    font-size: 1.2rem;
   }
 
   .stopwatch {
@@ -84,6 +86,7 @@ body {
     flex-direction: column;
     gap: 10px;
     width: 100%;
+
   }
 
   .startbtn,
