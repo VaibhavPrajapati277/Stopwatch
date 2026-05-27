@@ -14,7 +14,7 @@ function App() {
 
       intervalRef.current = setInterval(() => {
         setElapsed(Date.now() - startTimeRef.current);
-      }, 100); // update UI every 100ms (smooth but efficient)
+      }, 10); // update UI every 10ms (smooth but efficient)
     } else {
       clearInterval(intervalRef.current);
     }
@@ -29,10 +29,10 @@ function App() {
     const hr = Math.floor(totalSeconds / 3600);
     const min = Math.floor((totalSeconds % 3600) / 60);
     const sec = totalSeconds % 60;
-    const milsec = Math.floor(elapsed % 100)
+    const milsec = Math.floor(elapsed % 1000)
     return `${hr.toString().padStart(2, "0")}:${min
       .toString()
-      .padStart(2, "0")}:${sec.toString().padStart(2, "0")}:${milsec.toString().padStart(2,"0")}`;
+      .padStart(2, "0")}:${sec.toString().padStart(2, "0")}:${milsec.toString().padStart(3,"0")}`;
 
   };
 
